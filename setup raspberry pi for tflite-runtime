@@ -1,0 +1,65 @@
+Here are the complete commands you need to run in your Raspberry Pi OS Lite terminal to build Python 3.9 from source, install a virtual environment, download and install tflite-runtime, and prepare your system for your Edge AI Audio Detection script:
+
+1. Install Build Dependencies
+bash
+sudo apt update
+sudo apt install -y build-essential zlib1g-dev libncurses5-dev libgdbm-dev libnss3-dev \
+libssl-dev libsqlite3-dev libreadline-dev libffi-dev wget libbz2-dev liblzma-dev libuuid1
+
+
+2. Download and Build Python 3.9 from Source
+bash
+cd ~
+wget https://www.python.org/ftp/python/3.9.7/Python-3.9.7.tgz
+tar -xzf Python-3.9.7.tgz
+cd Python-3.9.7
+./configure --enable-optimizations
+make -j 4
+sudo make altinstall
+cd ~
+
+This installs Python 3.9 as python3.9 without replacing your system Python.
+
+3. Create and Activate a Python 3.9 Virtual Environment
+bash
+python3.9 -m venv tflite_env
+source tflite_env/bin/activate
+
+
+4. Download and Install tflite-runtime Wheel
+I run and install venv.
+Then I pip install tflite-runtime and the rest of the dependencies
+
+(Update the URL to the latest or matching version for your need.)
+Install the wheel:
+bash
+pip install tflite_runtime-*.whl
+
+
+5. Install Other Python Dependencies
+bash
+pip install numpy sounddevice
+
+
+6. Copy Your Model and Script
+Move your .tflite model and script (the one you posted) onto the Pi, for example using scp or wget, and make sure the paths are correct in your script.
+
+7. Run Your Script
+bash
+python your_script.py
+
+
+These commands work on the terminal-only (Lite) OS and do not need a graphical desktop. This process will let you run your Edge AI Audio Detection script with tflite-runtime on the Raspberry Pi 4 B.​
+
+Last Error Fix:
+sudo apt install libportaudio2 libportaudiocpp0 portaudio19-dev 
+pip install "numpy<2" 
+python3.9 -m pip install --upgrade pip
+
+8. GPS PINS
+orange = pin2
+white = pin6
+black = pin8
+gray = pin10
+
+
